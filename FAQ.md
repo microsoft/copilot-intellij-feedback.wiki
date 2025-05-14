@@ -5,6 +5,10 @@ For models in the preview state, the visibility also depends on whether `Editor 
 
 ## How to invalidate IDE caches
 
-Followed https://www.jetbrains.com/help/idea/invalidate-caches.html
+Follow https://www.jetbrains.com/help/idea/invalidate-caches.html
+
+## Networking issue
+
+Follow https://docs.github.com/en/copilot/troubleshooting-github-copilot/viewing-logs-for-github-copilot-in-your-environment?tool=jetbrains#viewing-network-connectivity-diagnostics-logs to check connectivity to the required services first.
 
 ## To be added
