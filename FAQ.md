@@ -11,4 +11,8 @@ Follow https://www.jetbrains.com/help/idea/invalidate-caches.html
 
 Follow https://docs.github.com/en/copilot/troubleshooting-github-copilot/viewing-logs-for-github-copilot-in-your-environment?tool=jetbrains#viewing-network-connectivity-diagnostics-logs to check connectivity to the required services first.
 
+## How to enable debug logging for Copilot
+
+See [wiki](https://github.com/microsoft/copilot-intellij-feedback/wiki/How-to-enable-debug-logging-for-Copilot-plugin-in-JetBrains-IDEs).
+
 ## To be added
