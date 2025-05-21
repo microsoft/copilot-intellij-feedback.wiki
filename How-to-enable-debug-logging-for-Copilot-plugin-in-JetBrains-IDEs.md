@@ -11,3 +11,5 @@ Logging levels
 - debug (correlates to fine)
 - trace (correlates to finer)
 - all (all messages are logged, so it is a logging level of maximal granularity)
+
+More from [JetBrains](https://youtrack.jetbrains.com/articles/SUPPORT-A-43/How-to-enable-debug-logging-in-IntelliJ-IDEA).
