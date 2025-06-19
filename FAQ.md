@@ -3,7 +3,8 @@
 Open https://github.com/settings/copilot, check if corresponding models are available and enabled. If a model is disabled, it will not be shown on the model selector. 
 For models in the preview state, the visibility also depends on whether `Editor Preview Features` is enabled or not. Also check `telemetry.business.githubcopilot.com` accessibility, see [Case2](#I-cannot-see-Agent-mode-or-other-preview-features)
 
-## I cannot see Agent mode or other preview features
+## I cannot see preview features
+e.g., features like **Agent Mode** are not showing up.
 
 Case 1. Visit https://github.com/settings/copilot to check if `Editor Preview Features` is enabled. If it's turned off, preview features won't be available.
 
