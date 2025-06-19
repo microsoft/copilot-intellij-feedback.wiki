@@ -1,7 +1,23 @@
 ## I cannot see models in model selector
 
 Open https://github.com/settings/copilot, check if corresponding models are available and enabled. If a model is disabled, it will not be shown on the model selector. 
-For models in the preview state, the visibility also depends on whether `Editor Preview Features` is enabled or not. 
+For models in the preview state, the visibility also depends on whether `Editor Preview Features` is enabled or not. Also check `telemetry.business.githubcopilot.com` accessibility, see [Case2](#I-cannot-see-Agent-mode-or-other-preview-features)
+
+## I cannot see Agent mode or other preview features
+
+Case 1. Visit https://github.com/settings/copilot to check if `Editor Preview Features` is enabled. If it's turned off, preview features won't be available.
+
+Case 2. Check `telemetry.business.githubcopilot.com` accessibility. You might encounter a message like this in `idea.log`:
+
+> Request to https://telemetry.business.githubcopilot.com/telemetry failed... FetchError: getaddrinfo ENOTFOUND
+
+This typically means your system was unable to resolve the domain, often due to a network or DNS issue.
+* Check firewall, VPN, or proxy settings that may block outbound requests.
+
+* If custom DNS is used, try switching to a public DNS (e.g., Google DNS 8.8.8.8) to rule out resolution issues. Or add the following entry to the hosts file: `140.82.114.22 telemetry.business.githubcopilot.com`
+
+* Check your `/etc/hosts` file (on macOS/Linux) or `C:\Windows\System32\drivers\etc\hosts` (on Windows) to ensure the domain isn't being redirected or blocked.
+
 
 ## How to invalidate IDE caches
 
