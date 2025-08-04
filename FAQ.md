@@ -1,3 +1,6 @@
+## Cannot execute commands with run_in_terminal tool, throw NPE
+Use Classic Terminal or upgrade IDE version to 252+. It is a known issue in Jetbrains, we are working with Jetbrains team on a new terminal API
+
 ## I cannot see models in model selector
 
 Open https://github.com/settings/copilot, check if corresponding models are available and enabled. If a model is disabled, it will not be shown on the model selector. 
