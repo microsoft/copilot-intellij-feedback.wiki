@@ -4,7 +4,7 @@
   - ![image](https://github.com/user-attachments/assets/c3556c89-6b52-479d-8ce0-49d7ca5bb6d4)
 - Restart Rider
 
-## Enable verbose log for other IDEs
+## Enable verbose log for non-Rider IDEs
 
 Debug logs can be enabled in the following way:
 
