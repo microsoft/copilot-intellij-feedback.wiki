@@ -10,7 +10,7 @@ Debug logs can be enabled in the following way:
 
 - Navigate to `Help | Diagnostic Tools | Debug Log Settings...`
   - ![image](https://github.com/user-attachments/assets/230e10c2-178e-46db-aa29-ce27fb8280f6)
-- Add log level instructions for Copilot, for example: `com.github.copilot:trace` or `com.github.copilot:debug`
+- Add log level instructions for Copilot, for example: `com.github.copilot:trace`
   - ![image](https://github.com/user-attachments/assets/05e006f6-1918-478e-b093-cb07811f5fd9)
 
 ## Log file
