@@ -1,0 +1,2 @@
+1. Download a nightly plugin zip file from JetBrains Marketplace https://plugins.jetbrains.com/plugin/17718-github-copilot/versions/nightly
+2. Follow JetBrains doc https://www.jetbrains.com/help/idea/managing-plugins.html#install_plugin_from_disk to install it.
