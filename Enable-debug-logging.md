@@ -1,4 +1,5 @@
 ## Enable verbose logs for Rider
+- First of all, set env variable system wide: `GITHUB_COPILOT_DEBUG="true"`
 - Navigate to `Help | Edit Custom Properties`
 - Add a line `idea.log.trace.categories=#com.github.copilot`
   - ![image](https://github.com/user-attachments/assets/c3556c89-6b52-479d-8ce0-49d7ca5bb6d4)
@@ -7,7 +8,7 @@
 ## Enable verbose log for non-Rider IDEs
 
 Debug logs can be enabled in the following way:
-
+- First of all, set env variable system wide: `GITHUB_COPILOT_DEBUG="true"`
 - Navigate to `Help | Diagnostic Tools | Debug Log Settings...`
   - ![image](https://github.com/user-attachments/assets/230e10c2-178e-46db-aa29-ce27fb8280f6)
 - Add log level instructions for Copilot, for example: `com.github.copilot:trace`
