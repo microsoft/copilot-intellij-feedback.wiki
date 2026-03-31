@@ -22,3 +22,12 @@ They enable tighter integration between agents and local tooling or project‑sp
 ### Supported Locations
 Hooks are currently supported only at the workspace level: .github/hooks/*.hooks.json
 
+### Types of hooks
+
+The following types of hooks are available:
+
+* **userPromptSubmitted**: Executed when the user submits a prompt to the agent. Can be used to log user requests for auditing and usage analysis.
+* **preToolUse**: Executed before the agent uses any tool (such as bash, edit, view). This is the most powerful hook as it can approve or deny tool executions. Use this hook to block dangerous commands, enforce security policies and coding standards, require approval for sensitive operations, or log tool usage for compliance.
+* **postToolUse**: Executed after a tool completes execution (whether successful or failed). Can be used to log execution results, track usage statistics, generate audit trails, monitor performance metrics, and send failure alerts.
+* **errorOccurred**: Executed when an error occurs during agent execution. Can be used to log errors for debugging, send notifications, track error patterns, and generate reports.
+
