@@ -1,6 +1,33 @@
 This page describes how Copilot for JetBrains can be configured and extended through a set of configuration files to influence agent behavior and adapt to different development workflows.
 
-> This page currently covers Skills and Hooks. Additional instruction and prompt configuration will be added in later sections.
+> This page currently covers Copilot Instructions, Instruction Files, Skills, Hooks, and Custom Agents.. Additional instruction and prompt configuration will be added in later sections.
+
+# Copilot Instructions
+### What are Copilot Instructions
+Custom instructions enable you to define common guidelines and rules that automatically influence how AI generates code and handles other development tasks. These instructions apply broadly to Copilot’s behavior and responses.
+
+### Supported Locations
+Workspace‑level instructions apply only to the current project, while global instructions apply across all workspaces.
+
+* Workspace: .github/copilot-instructions.md 
+* Global: 
+   *  (WIN) C:\Users\{UserName}\AppData\Local\github-copilot\intellij\global-copilot-instructions.md
+   *  (MAC) /Users/{UserName}/.config/github-copilot/intellij/global-copilot-instructions.md
+
+# Instruction Files
+
+### What are Instruction Files
+Configure instruction files to provide task‑specific or file‑type‑specific guidance to GitHub Copilot. These instructions are applied contextually based on the file being edited or the task being performed.
+
+### Supported Locations
+* Workspace: .github/instructions/*.instructions.md
+* Global: 
+  * (WIN) C:\Users\{UserName}\AppData\Local\github-copilot\intellij\*.instructions.md
+  * (MAC) /Users/{UserName}/.config/github-copilot/intellij/test-instruction-global.instructions.md
+
+Instruction files allow more granular control compared to Copilot Instructions, enabling different guidance for different languages, file types, or workflows.
+
+
 
 # Skills
 
@@ -30,4 +57,11 @@ The following types of hooks are available:
 * **preToolUse**: Executed before the agent uses any tool (such as bash, edit, view). This is the most powerful hook as it can approve or deny tool executions. Use this hook to block dangerous commands, enforce security policies and coding standards, require approval for sensitive operations, or log tool usage for compliance.
 * **postToolUse**: Executed after a tool completes execution (whether successful or failed). Can be used to log execution results, track usage statistics, generate audit trails, monitor performance metrics, and send failure alerts.
 * **errorOccurred**: Executed when an error occurs during agent execution. Can be used to log errors for debugging, send notifications, track error patterns, and generate reports.
+
+# Custom Agents
+### What are Custom Agents
+Define custom chat agents for GitHub Copilot Chat. Custom agents allow you to tailor Copilot’s chat behavior for specific roles, workflows, or tasks.
+
+### Supported Locations
+Custom Agents are currently supported only at the workspace level: .github/agents/*.agent.md
 
