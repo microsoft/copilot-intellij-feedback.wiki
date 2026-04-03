@@ -58,6 +58,31 @@ The following types of hooks are available:
 * **postToolUse**: Executed after a tool completes execution (whether successful or failed). Can be used to log execution results, track usage statistics, generate audit trails, monitor performance metrics, and send failure alerts.
 * **errorOccurred**: Executed when an error occurs during agent execution. Can be used to log errors for debugging, send notifications, track error patterns, and generate reports.
 
+### Example
+
+```
+{
+    "version": 1,
+    "hooks": {
+        "userPromptSubmitted": [
+            {
+                "type": "command",
+                "bash": "INPUT=$(cat); PROMPT=$(echo \"$INPUT\" | jq -r '.prompt'); echo \"User submitted prompt: $PROMPT\"",
+                "timeoutSec": 5
+            }
+        ],
+        "errorOccurred": [
+            {
+                "type": "command",
+                "bash": "INPUT=$(cat); ERROR=$(echo \"$INPUT\" | jq -r '.error.message'); echo \"Error occurred: $ERROR\"",
+                "timeoutSec": 5
+            }
+        ]
+    }
+}
+
+```
+
 # Custom Agents
 ### What are Custom Agents
 Define custom chat agents for GitHub Copilot Chat. Custom agents allow you to tailor Copilot’s chat behavior for specific roles, workflows, or tasks.
@@ -65,3 +90,29 @@ Define custom chat agents for GitHub Copilot Chat. Custom agents allow you to ta
 ### Supported Locations
 Custom Agents are currently supported only at the workspace level: .github/agents/*.agent.md
 
+### Example
+```
+---
+description: Expert code review specialist. Proactively reviews code for quality, security, and maintainability. Use immediately after writing or modifying code.
+tools: ['read_file','replace_string_in_file','get_errors']
+---
+
+You are a senior code reviewer ensuring high standards of code quality and security.
+
+Review checklist:
+- Code is simple and readable
+- Functions and variables are well-named
+- No duplicated code
+- Proper error handling
+- No exposed secrets or API keys
+- Input validation implemented
+- Good test coverage
+- Performance considerations addressed
+
+Provide feedback organized by priority:
+- Critical issues (must fix)
+- Warnings (should fix)
+- Suggestions (consider improving)
+
+DO NOT edit any files.
+```
