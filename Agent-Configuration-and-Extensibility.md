@@ -64,6 +64,7 @@ The following types of hooks are available:
 {
     "version": 1,
     "hooks": {
+        // Triggered when the user submits a prompt in Copilot Chat
         "userPromptSubmitted": [
             {
                 "type": "command",
@@ -71,6 +72,7 @@ The following types of hooks are available:
                 "timeoutSec": 5
             }
         ],
+       // Triggered when an error occurs during agent execution
         "errorOccurred": [
             {
                 "type": "command",
