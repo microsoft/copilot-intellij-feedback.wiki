@@ -39,13 +39,13 @@ See [wiki](https://github.com/microsoft/copilot-intellij-feedback/wiki/How-to-en
 
 When a workspace is large, Linux's inotify watch limit can be exhausted, producing an `ENOSPC` error. Increase the limit as follows.
 
-## Step 1: Check the current limit
+### Step 1: Check the current limit
 
 ```bash
 cat /proc/sys/fs/inotify/max_user_watches
 ```
 
-Step 2: Increase the limit persistently
+### Step 2: Increase the limit persistently
 
 Append the new value to /etc/sysctl.conf (or create a file under /etc/sysctl.d/, e.g. /etc/sysctl.d/99-inotify.conf):
 
@@ -53,7 +53,7 @@ Append the new value to /etc/sysctl.conf (or create a file under /etc/sysctl.d/,
 fs.inotify.max_user_watches=524288
 ```
 
-Step 3: Apply the new value
+### Step 3: Apply the new value
 
 ```bash
 sudo sysctl --system
