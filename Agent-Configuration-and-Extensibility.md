@@ -92,6 +92,13 @@ Define custom chat agents for GitHub Copilot Chat. Custom agents allow you to ta
 ### Supported Locations
 Custom Agents are currently supported only at the workspace level: .github/agents/*.agent.md
 
+
+Global custom agents are currently supported in the [Nightly builds only](https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions/stable), located at:
+`/Users/<user name>/.copilot/agents/**/*.agent.md`
+
+Support for global custom agents will be available in **Stable** builds in a future release, along with dedicated UX support for configuration and management
+
+
 ### Example
 ```
 ---
