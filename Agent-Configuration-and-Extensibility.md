@@ -125,3 +125,23 @@ Provide feedback organized by priority:
 
 DO NOT edit any files.
 ```
+
+***
+
+# Copilot CLI as the Agent Provider (preview)
+
+The below table demonstrates customization files for Copilot CLI mode in IntelliJ. This is a preview feature, so there could be changes to this table in the future.
+
+| Feature | What it is | Filename and location (Project) | Filename and location (Global) |
+| --- | --- | --- | --- |
+| Custom instructions | Custom instructions enable you to define common guidelines and rules that automatically influence how AI generates code and handles other development tasks. These instructions apply broadly to Copilot’s behavior and responses. [Read more](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions). | $PROJECT_PATH/.github/copilot-instructions.md<br/><br/> You can also create [path specific instructions](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions#creating-path-specific-custom-instructions) | $HOME/.copilot/copilot-instructions.md |
+| Custom agent | A user-defined agent persona or workflow configuration that tailors how Copilot handles requests and tools. | $PROJECT_PATH/ |  |
+| Agent skills | Agent skills are folders of instructions, scripts, and resources that Copilot can load when relevant to improve its performance in specialized tasks. The Agent Skills specification is an open standard, used by a range of different AI systems. [Read more](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills). | $PROJECT_PATH/.github/skills/<br/> $PROJECT_PATH/.claude/skills/<br/> $PROJECT_PATH/.agents/skills/<br/> | $HOME/.copilot/skills/<br/> $HOME/.agents/skills/<br/> |
+| Hooks | Hooks define custom shell commands that Copilot agents can trigger at specific execution points. They enable tighter integration between agents and local tooling or project‑specific automation. [Read more](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-hooks). | $PROJECT_PATH/.github/hooks/ |  |
+
+
+
+
+
+
+
