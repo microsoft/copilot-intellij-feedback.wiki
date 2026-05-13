@@ -21,4 +21,4 @@ Steps to enable /remote
 
 * Once you are done, input `/remote off` in the IDE to stop the remote session.
 
-<img width="509" height="831" alt="image" src="https://github.com/user-attachments/assets/46d4c7d0-a020-4a54-8202-daec3d1cd9b3" />
+  <img width="509" height="831" alt="image" src="https://github.com/user-attachments/assets/46d4c7d0-a020-4a54-8202-daec3d1cd9b3" />
