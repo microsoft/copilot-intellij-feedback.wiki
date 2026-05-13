@@ -1,6 +1,7 @@
 The Copilot CLI /remote control allows you to view and steer sessions from GitHub.com and the GitHub mobile app.
 
-Steps to enable /remote
+## Use /remote to control Copilot CLI sessions
+
 * Open your GitHub repo in the JetBrains IDE.
 
 * Go to Settings > GitHub Copilot > Chat, make sure `Enable Copilot CLI Remote` is checked.
