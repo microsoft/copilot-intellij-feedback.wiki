@@ -99,9 +99,11 @@ Define custom chat agents for GitHub Copilot Chat. Custom agents allow you to ta
 
 ### Supported Locations
 
-* `$PROJECT_ROOT/`
+* `$PROJECT_ROOT/.github/agents/`
 
-Global location is currently not supported.
+### User-level Agents
+
+* `$HOME/.copilot/agents/`
 
 ---
 
