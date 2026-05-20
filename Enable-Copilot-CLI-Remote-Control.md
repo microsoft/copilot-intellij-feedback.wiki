@@ -1,5 +1,7 @@
 The Copilot CLI /remote control allows you to view and steer sessions from GitHub.com and the GitHub mobile app.
 
+This is available in GitHub Copilot for JetBrains v1.9.1 and later. You can download the [latest stable version from the JetBrains Marketplace]()
+
 ## Use /remote to control Copilot CLI sessions
 
 * Open your GitHub repo in the JetBrains IDE.
