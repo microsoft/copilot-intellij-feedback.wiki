@@ -21,46 +21,26 @@ Instructions allow you to define common guidelines, rules, workflows, and task-s
 
 Instructions can be scoped broadly across all interactions or applied contextually to specific files, paths, or workflows.
 
----
+## Local Agent Harness
 
-# Local Agent Harness
-
-## Project-level Instructions
-
-These instructions apply only to the current project or repository.
-
-### Supported Locations
+### Project-level
 
 * `$PROJECT_ROOT/.github/instructions/**/*.instructions.md`
 * `$PROJECT_ROOT/.github/prompts/**/*.prompt.md`
 
----
-
-## User-level Instructions
-
-These instructions apply across all projects for the current user.
-
-### Supported Locations
+### User-level
 
 * `$HOME/.copilot/instructions/**/*.instructions.md`
 
----
+## Copilot CLI Agent Harness (Preview)
 
-# Copilot CLI Agent Harness (Preview)
-
-## Project-level Instructions
-
-### Supported Locations
+### Project-level
 
 * `$PROJECT_ROOT/.github/copilot-instructions.md`
 
 You can also create path specific instructions.
 
----
-
-## User-level Instructions
-
-### Supported Locations
+### User-level
 
 * `$HOME/.copilot/copilot-instructions.md`
 
@@ -72,36 +52,24 @@ You can also create path specific instructions.
 
 Define custom chat agents for GitHub Copilot Chat. Custom agents allow you to tailor Copilot’s chat behavior for specific roles, workflows, or tasks.
 
----
+## Local Agent Harness
 
-# Local Agent Harness
-
-## Project-level Agents
-
-### Supported Locations
+### Project-level
 
 * `$PROJECT_ROOT/.github/agents/**/*.agent.md`
 * `$PROJECT_ROOT/.claude/agents/**/*.agent.md`
 
----
-
-## User-level Agents
-
-### Supported Locations
+### User-level
 
 * `$HOME/.copilot/agents/**/*.agent.md`
 
----
+## Copilot CLI Agent Harness (Preview)
 
-# Copilot CLI Agent Harness (Preview)
-
-## Project-level Agents
-
-### Supported Locations
+### Project-level
 
 * `$PROJECT_ROOT/.github/agents/**/*.agent.md`
 
-### User-level Agents
+### User-level
 
 * `$HOME/.copilot/agents/**/*.agent.md`
 
@@ -115,45 +83,29 @@ Agent skills are folders of instructions, scripts, and resources that Copilot ca
 
 The Agent Skills specification is an open standard used by a range of different AI systems.
 
----
+## Local Agent Harness
 
-# Local Agent Harness
-
-## Project-level Skills
-
-### Supported Locations
+### Project-level
 
 * `$PROJECT_ROOT/agents/skills/**/SKILL.md`
 * `$PROJECT_ROOT/.github/skills/**/SKILL.md`
 * `$PROJECT_ROOT/.claude/skills/**/SKILL.md`
 
----
-
-## User-level Skills
-
-### Supported Locations
+### User-level
 
 * `$HOME/.agents/skills/**/SKILL.md`
 * `$HOME/.copilot/skills/**/SKILL.md`
 * `$HOME/.claude/skills/**/SKILL.md`
 
----
+## Copilot CLI Agent Harness (Preview)
 
-# Copilot CLI Agent Harness (Preview)
-
-## Project-level Skills
-
-### Supported Locations
+### Project-level
 
 * `$PROJECT_ROOT/.github/skills/`
 * `$PROJECT_ROOT/.claude/skills/`
 * `$PROJECT_ROOT/.agents/skills/`
 
----
-
-## User-level Skills
-
-### Supported Locations
+### User-level
 
 * `$HOME/.copilot/skills/`
 * `$HOME/.agents/skills/`
@@ -168,13 +120,9 @@ Hooks define custom shell commands that Copilot agents can trigger at specific e
 
 They enable tighter integration between agents and local tooling or project-specific automation.
 
----
+## Local Agent Harness
 
-# Local Agent Harness
-
-## Project-level Hooks
-
-### Supported Locations
+### Project-level
 
 * `$PROJECT_ROOT/.github/hooks/*.hooks.json`
 
@@ -187,12 +135,8 @@ The following types of hooks are available:
 * **postToolUse**
 * **errorOccurred**
 
----
+## Copilot CLI Agent Harness (Preview)
 
-# Copilot CLI Agent Harness (Preview)
-
-## Project-level Hooks
-
-### Supported Locations
+### Project-level
 
 * `$PROJECT_ROOT/.github/hooks/`
