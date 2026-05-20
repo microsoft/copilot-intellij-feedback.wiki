@@ -103,7 +103,7 @@ Define custom chat agents for GitHub Copilot Chat. Custom agents allow you to ta
 
 ### User-level Agents
 
-* `$HOME/.copilot/agents/`
+* `$HOME/.copilot/agents/**/*.agent.md`
 
 ---
 
