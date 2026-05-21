@@ -8,6 +8,9 @@ GitHub Copilot for JetBrains IDE supports OTel with Copilot CLI.
 
 ## Enable OpenTelemetry
 
+Prerequisites:
+* GitHub Copilot for JetBrains v1.9.0 or later
+
 OpenTelemetry is off by default.  It activates when:
 * COPILOT_OTEL_ENABLED=true, or
 * OTEL_EXPORTER_OTLP_ENDPOINT is set
