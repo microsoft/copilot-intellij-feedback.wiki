@@ -18,6 +18,7 @@ Debug logs can be enabled in the following way:
 
 Reproduce the issue and collect `idea.log` (`Help | Show Log in Finder/Explorer` or `Help | Collect Logs and Diagnostic Data`)
 
+Note, there might also be idea.1.log, idea.2.log ... when logs are too long and get rotated. It's recommended to zip them all.
 
 ## Logging levels
 
