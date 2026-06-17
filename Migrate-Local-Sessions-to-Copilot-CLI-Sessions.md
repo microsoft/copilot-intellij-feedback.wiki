@@ -1,4 +1,4 @@
-As we move to use Copilot CLI as the default GitHub Copilot for JetBrains agent harness, your existing local sessions will be preserved (Learn more about our decision to move to Copilot CLI as harness in this [blog](https://devblogs.microsoft.com/java/github-copilot-for-jetbrains-is-moving-to-copilot-cli-as-the-default-agent-harness/). However, to continue working on these local sessions, you will need to migrate them to Copilot CLI sessions.
+As we move to use Copilot CLI as the default GitHub Copilot for JetBrains agent harness, your existing local sessions will be preserved (Learn more about our decision to move to Copilot CLI as harness in this [blog](https://devblogs.microsoft.com/java/github-copilot-for-jetbrains-is-moving-to-copilot-cli-as-the-default-agent-harness/)). However, to continue working on these local sessions, you will need to migrate them to Copilot CLI sessions.
 
 Start by opening a local session and type `/migrate` into Copilot Chat, use `/migrate:workspace` to continue the session in Copilot CLI's workspace mode, use `/migrate:worktree` to continue the session in Copilot CLI's worktree mode. Both command should be followed by your prompt.
 
