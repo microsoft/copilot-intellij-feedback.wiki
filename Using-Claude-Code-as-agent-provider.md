@@ -8,6 +8,6 @@ Go to `Settings` -> `GitHub Copilot` -> `Chat` -> `Enable Claude Code CLI`
 
 Make sure you have Claude Code installed and you can set up the path to your Claude Code executable (claude or claude.exe). This is usually located under `<npm-prefix>/node_modules/@anthropic-ai/claude-code/bin/`.
 
-Only versions 2.1.114 or newer are supported.
+Requires versions 2.1.114 or newer. We recommend version 2.1.159 or newer
 
 <img width="1061" alt="image" src="https://github.com/user-attachments/assets/d6504548-7732-4da5-9db8-040b58930829" />
