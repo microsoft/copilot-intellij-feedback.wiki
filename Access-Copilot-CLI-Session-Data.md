@@ -33,4 +33,7 @@ Each session directory also contains a `workspace.yaml` file:
 
 For sessions created through the GitHub Copilot plugin for JetBrains IDEs, the `client_name` metadata field in this file is set to `copilot-intellij`. Filter on this value to identify sessions created in a JetBrains IDE.
 
+<img alt="image" src="https://github.com/user-attachments/assets/28e2d29f-7cb6-40bd-8687-1d15246443dc" />
+
+
 > **Note:** Local session files do not use the OpenTelemetry format. Their location and schema may change in future versions of the GitHub Copilot plugin or Copilot CLI.
