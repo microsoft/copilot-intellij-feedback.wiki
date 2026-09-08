@@ -14,7 +14,7 @@ After the restart, new events are automatically sent to the configured OpenTelem
 
 You can optionally set a custom service name, such as `jetbrains-copilot`. This makes it easier to identify and filter events from the GitHub Copilot plugin in your OpenTelemetry data warehouse.
 
-<img width="2499" height="1620" alt="OpenTelemetry settings for GitHub Copilot in a JetBrains IDE" src="https://github.com/user-attachments/assets/ba812698-c94e-4601-b483-467983940fc6" />
+<img alt="OpenTelemetry settings for GitHub Copilot in a JetBrains IDE" src="https://github.com/user-attachments/assets/ba812698-c94e-4601-b483-467983940fc6" />
 
 ## Option 2: Read Local Session Files
 
