@@ -1,6 +1,13 @@
 # Voice dictation troubleshooting
 
-This page is for voice dictation in **GitHub Copilot for JetBrains IDEs**. It covers local speech runtime startup, model preparation, and microphone access. Feature availability depends on your Copilot plugin version, IDE, and platform; this page is not a supported-platform matrix.
+This page is for voice dictation in **GitHub Copilot for JetBrains IDEs**.
+
+## Before you troubleshoot
+
+- **IDE requirement:** JetBrains IDE **2026.1 or later (build 261+)**, with a Copilot plugin version that includes voice dictation. Installing additional dependencies does not enable this feature on older IDE builds.
+- **macOS x64 is not supported.** This includes Intel Macs and an x64 IDE running under Rosetta on Apple Silicon. On macOS, use Apple Silicon with a native ARM64 IDE/runtime.
+
+The fixes below address runtime startup, model preparation, and microphone access; they do not enable dictation on an unsupported IDE or architecture.
 
 A model preparation or download error does **not always mean a network problem**. A missing native library can prevent the speech runtime from starting before model catalog access or downloading begins. Conversely, a generic library-load error alone does not identify which dependency is missing.
 
@@ -21,9 +28,14 @@ A model preparation or download error does **not always mean a network problem**
 
 ## Windows runtime dependencies
 
-### Symptoms
+Expand the section matching your **IDE/runtime architecture**.
 
-The local speech runtime can fail to start if a required Visual C++ runtime library is unavailable. Error details may include a DLL load failure or:
+<details>
+<summary><strong>Windows x64</strong></summary>
+
+### Windows x64
+
+The speech runtime requires Visual C++ runtime libraries. A missing dependency can produce a DLL load failure or:
 
 ```text
 The specified module could not be found.
@@ -31,15 +43,26 @@ The specified module could not be found.
 
 The named DLL can be present while one of its dependencies is missing. However, this error can also have other causes, including architecture or loader search-path problems. Do not assume every DLL load failure is caused by Visual C++.
 
-[ONNX Runtime's installation requirements](https://onnxruntime.ai/docs/install/#requirements) specify a Visual C++ runtime for Windows builds and recommend the latest version.
-
-### Windows x64
-
 For an x64 IDE/runtime, install or repair the latest [Microsoft Visual C++ Redistributable for x64](https://aka.ms/vc14/vc_redist.x64.exe).
 
-Many computers already have this prerequisite. The fact that dictation works on another Windows computer does not mean the dependency is unnecessary.
+[ONNX Runtime's installation requirements](https://onnxruntime.ai/docs/install/#requirements) recommend the latest Visual C++ runtime for Windows builds. Many computers already have this prerequisite; working on another computer does not mean the dependency is unnecessary.
+
+After installation:
+
+1. Follow any reboot request from the installer.
+2. Fully close and reopen the IDE.
+3. Retry model preparation in the Copilot voice dictation settings.
+
+Installation may require administrator approval. On a managed device, ask IT to install the runtime. Do not copy individual DLLs from another computer or replace DLLs inside the IDE's bundled Java runtime.
+
+</details>
+
+<details>
+<summary><strong>Windows ARM64</strong></summary>
 
 ### Windows ARM64
+
+The native ARM64 speech runtime also requires Visual C++ runtime libraries. A DLL can be present while one of its dependencies is missing, but a general load error alone does not prove that Visual C++ is the cause.
 
 For a native ARM64 IDE/runtime, install or repair the latest [Microsoft Visual C++ Redistributable for ARM64](https://aka.ms/vc14/vc_redist.arm64.exe).
 
@@ -55,7 +78,12 @@ After installation:
 
 Installation may require administrator approval. On a managed device, ask IT to install the appropriate runtime. Do not copy individual DLLs from another computer or replace DLLs inside the IDE's bundled Java runtime.
 
+</details>
+
 ## Linux runtime dependencies
+
+<details>
+<summary><strong>Ubuntu ARM64: missing libatomic.so.1</strong></summary>
 
 ### Ubuntu ARM64: missing `libatomic.so.1`
 
@@ -88,9 +116,16 @@ dpkg-query -W -f='${Package} ${Architecture} ${Status}\n' libatomic1:arm64
 
 Retry model preparation in the IDE. If the IDE still reports the previous error, close and reopen it before retrying.
 
-### Other Linux configurations
-
 The Ubuntu release above describes the environment in which this repair was confirmed; it is **not a minimum Ubuntu, glibc, or package-version requirement**.
+
+Installing `libatomic1` does not configure an audio input device or remote microphone redirection.
+
+</details>
+
+<details>
+<summary><strong>Linux x64 and other Linux configurations</strong></summary>
+
+### Other Linux configurations
 
 On a native Ubuntu/Debian installation, APT normally selects the native architecture when installing `libatomic1` without an architecture suffix. Do not assume that this is the correct package for an emulated or mixed-architecture IDE process.
 
@@ -98,7 +133,16 @@ Package names and availability differ across distributions. Use your distributio
 
 Installing `libatomic1` does not configure an audio input device or remote microphone redirection.
 
+</details>
+
 ## macOS
+
+<details>
+<summary><strong>macOS ARM64 (Apple Silicon)</strong></summary>
+
+### macOS ARM64
+
+Use a native ARM64 IDE/runtime. macOS x64, including an x64 IDE under Rosetta, is not supported for voice dictation.
 
 For recording problems, check **System Settings > Privacy & Security > Microphone** and allow access for the application that runs the IDE. Try the microphone test or start dictation to trigger a permission request if needed, then reopen the IDE after changing permissions.
 
@@ -106,7 +150,14 @@ For a native library or `.dylib` load failure, check the IDE/runtime architectur
 
 No additional macOS native dependency installation workaround is established by this guide. Do not apply the Windows Visual C++ installers or Linux package commands to macOS. If a native startup failure remains, collect the error details and report it.
 
-## Microphone and recording problems
+</details>
+
+## Other problems and diagnostics
+
+<details>
+<summary><strong>No microphone, unavailable input device, or recording permissions</strong></summary>
+
+### Microphone and recording problems
 
 If the operating system reports **no input devices**, Copilot cannot record audio. Resolve device availability first; reinstalling or downloading the speech model will not create a microphone.
 
@@ -114,6 +165,11 @@ If the operating system reports **no input devices**, Copilot cannot record audi
 2. Check operating-system microphone permissions. On Windows, include the option allowing desktop apps to access the microphone.
 3. Select an available input device in the Copilot voice dictation settings. Re-select it if a headset was disconnected or the device changed.
 4. Run **Test Mic**, if available, before trying transcription.
+
+</details>
+
+<details>
+<summary><strong>Remote Desktop and virtual machine microphone redirection</strong></summary>
 
 ### Remote Desktop and virtual machines
 
@@ -137,7 +193,12 @@ See Microsoft's [audio capture RDP property documentation](https://learn.microso
 
 If the connection passes through another remote desktop, input redirection must work along the entire connection path. For Linux/xrdp sessions, the server also needs working audio input integration; the client setting alone might not create a Linux input device. Confirm device availability in the remote operating system before troubleshooting Copilot.
 
-## Model catalog and download problems
+</details>
+
+<details>
+<summary><strong>Model catalog or download access fails</strong></summary>
+
+### Model catalog and download problems
 
 If the runtime starts successfully but catalog access or downloading fails:
 
@@ -149,7 +210,12 @@ Do not disable security controls, certificate validation, or endpoint protection
 
 If details identify a missing native library, resolve that dependency first; network troubleshooting cannot fix a runtime that has not started.
 
-## Collect diagnostic information
+</details>
+
+<details>
+<summary><strong>Collect diagnostic information and report an issue</strong></summary>
+
+### Collect diagnostic information
 
 If the issue remains, [report it in the public feedback repository](https://github.com/microsoft/copilot-intellij-feedback/issues). Include:
 
@@ -163,3 +229,5 @@ If the issue remains, [report it in the public feedback repository](https://gith
 The [plugin version guide](https://github.com/microsoft/copilot-intellij-feedback/wiki/Get-plugin-version) and [debug logging guide](https://github.com/microsoft/copilot-intellij-feedback/wiki/Enable-debug-logging) explain how to collect version information and locate IDE logs.
 
 **Review all attachments before posting publicly.** Remove credentials, tokens, dictated text, project/source content, private repository references, account details, machine addresses, and sensitive file paths. Prefer the relevant sanitized error excerpt to uploading an entire diagnostic archive.
+
+</details>
