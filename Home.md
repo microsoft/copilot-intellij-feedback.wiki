@@ -2,4 +2,4 @@ Welcome to the copilot-intellij-feedback wiki!
 
 ## Troubleshooting
 
-- [Configure the native cache path with `PKG_NATIVE_CACHE_PATH`](https://github.com/microsoft/copilot-intellij-feedback/wiki/Configure-the-native-cache-path)
+- [Copilot cache blocked by permissions or security policy (`PKG_NATIVE_CACHE_PATH`)](https://github.com/microsoft/copilot-intellij-feedback/wiki/Configure-the-native-cache-path)

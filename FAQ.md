@@ -65,8 +65,6 @@ Memory Consideration
 
 ## Native-module loading fails, or the default native cache is blocked
 
-`PKG_NATIVE_CACHE_PATH` changes where Copilot extracts native modules and runtime binaries. If the default location is not writable or is blocked by security policy, use an IT-approved directory and restart the IDE and launcher. Changing the location does not fix every `ERR_DLOPEN_FAILED` or `Module did not self-register` error.
-
-See [Configure the native cache path with `PKG_NATIVE_CACHE_PATH`](https://github.com/microsoft/copilot-intellij-feedback/wiki/Configure-the-native-cache-path) for platform-specific instructions and troubleshooting.
+Most users do not need to change the cache location. If file permissions or your organization's security policy block Copilot's default cache, see [Move Copilot's cache with `PKG_NATIVE_CACHE_PATH`](https://github.com/microsoft/copilot-intellij-feedback/wiki/Configure-the-native-cache-path).
 
 ## To be added
