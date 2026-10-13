@@ -63,4 +63,10 @@ Memory Consideration
 
 524288 is the maximum supported. Each watch consumes ~1,080 bytes, so full utilization costs roughly 540 MiB of kernel memory. On memory-constrained systems, choose a lower value.
 
+## Native-module loading fails, or the default native cache is blocked
+
+`PKG_NATIVE_CACHE_PATH` changes where Copilot extracts native modules and runtime binaries. If the default location is not writable or is blocked by security policy, use an IT-approved directory and restart the IDE and launcher. Changing the location does not fix every `ERR_DLOPEN_FAILED` or `Module did not self-register` error.
+
+See [Configure the native cache path with `PKG_NATIVE_CACHE_PATH`](https://github.com/microsoft/copilot-intellij-feedback/wiki/Configure-the-native-cache-path) for platform-specific instructions and troubleshooting.
+
 ## To be added
