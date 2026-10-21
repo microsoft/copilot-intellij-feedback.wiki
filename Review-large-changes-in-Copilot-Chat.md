@@ -39,5 +39,7 @@ explicitly say what to review and attach the relevant file or code.
   permission requests when shown.
 - Chat also has context and usage limits. For a very large change, review one
   related group of files at a time and ask for a final cross-file pass.
+- This workflow is for size limits, not a way around organization policies.
+  Keep excluded files and content out of the review.
 - If Copilot or `/review` is unavailable, check that the plugin is up to date,
   you are signed in, and your account and organization allow the feature.
