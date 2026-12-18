@@ -19,9 +19,18 @@ This behavior is **opt-in** while in testing so default proxy behavior remains u
 
 ## 2. Enable the Experimental Proxy Flag
 
-Choose **one** of the following options (the JVM system property takes precedence over the environment variable). Accepted values are `true` or `1` to enable, and `false` or `0` to disable.
+Choose **one** of the following options. Accepted values are `true` or `1` to enable, and `false` or `0` to disable (precedence: Custom VM Options > Custom Properties > Environment Variable).
 
-### Option A: IDE Custom VM Options (Recommended)
+### Option A: IDE Custom Properties (Recommended)
+
+1. In your JetBrains IDE, open **Help -> Edit Custom Properties...** (click **Create** if prompted).
+2. Add the following line (**without** a `-D` prefix):
+   ```properties
+   github.copilot.experimentalProxySupport=true
+   ```
+3. Save the file and **restart the IDE completely**.
+
+### Option B: IDE Custom VM Options
 
 1. In your JetBrains IDE, open **Help -> Edit Custom VM Options...**.
 2. Add the following line:
@@ -30,7 +39,7 @@ Choose **one** of the following options (the JVM system property takes precedenc
    ```
 3. Save the file and **restart the IDE completely**.
 
-### Option B: Environment Variable
+### Option C: Environment Variable
 
 Set the following environment variable before launching your IDE:
 
@@ -78,7 +87,7 @@ The verification lines below are logged at standard `INFO` / `WARN` level — yo
 
 Search `idea.log` for `Experimental proxy support flag resolved`:
 
-- **Enabled via Custom VM Options (expected):**
+- **Enabled via Custom Properties (`idea.properties`) or Custom VM Options (expected):**
   ```text
   Experimental proxy support flag resolved (initial): experimentalProxySupport=true, source=system-property, key=github.copilot.experimentalProxySupport
   ```
@@ -90,7 +99,7 @@ Search `idea.log` for `Experimental proxy support flag resolved`:
   ```text
   Experimental proxy support flag resolved (initial): experimentalProxySupport=false, source=default
   ```
-  If you see `false`, verify that you edited the VM options for the same IDE installation/version (or that the environment variable is visible to the IDE process) and fully restart the IDE.
+  If you see `false`, verify that you edited `idea.properties` (without a `-D` prefix) or VM options for the same IDE installation/version (or that the environment variable is visible to the IDE process) and fully restart the IDE.
 - **Typo or invalid value warning:**
   ```text
   Ignoring unrecognized value for system property github.copilot.experimentalProxySupport; expected true, false, 1 or 0
@@ -133,7 +142,7 @@ If sign-in, completions, or chat still fail after Steps A and B look right:
 
 ## 5. Known Limitations
 
-- **Restart required:** Always restart the IDE after changing Custom VM Options, environment variables, or proxy settings.
+- **Restart required:** Always restart the IDE after changing Custom Properties (`idea.properties`), Custom VM Options, environment variables, or proxy settings.
 - **PAC / Auto-detect proxies:** Automatic PAC script resolution is not yet forwarded from IDE settings; configure the explicit proxy host and port under **Customize HTTP proxy** (or via `HTTPS_PROXY` / `HTTP_PROXY`).
 - **macOS / Linux Kerberos tickets:** Make sure you have a valid Kerberos ticket (`klist` / `kinit`) before testing Kerberos / `Negotiate`.
 - **Windows Entra ID-joined devices without an on-premises Domain Controller:** Raw NTLM fallback uses Windows SSPI (`Negotiate` package). On Entra ID-joined machines with no line-of-sight Domain Controller connecting to an NTLM-only proxy by hostname, SSPI negotiation may still fail. If you hit this case, please mention it when reporting back.
