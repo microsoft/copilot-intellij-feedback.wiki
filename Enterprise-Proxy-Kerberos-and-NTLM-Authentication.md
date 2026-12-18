@@ -11,8 +11,8 @@ This behavior is **opt-in** while in testing so default proxy behavior remains u
 
 ## 1. Install the Nightly Plugin Build
 
-1. Download **`1.23.1-nightly.42115`** or a newer **`1.23.1-nightly.*`** build matching your IDE platform (`-261`, `-253`, etc.) and OS/architecture from the [JetBrains Marketplace Nightly channel](https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions/nightly) (these builds bundle language server `1.582.0` or newer).
-   > **Important:** Do **not** install builds with `-rc` in the version number (for example, `1.23.0-rc.*`), even if they appear on the Nightly channel — RC builds for `1.23.0` do **not** include these enterprise proxy authentication changes.
+1. Download **`1.23.1-nightly.42115`** or a newer **`1.23.1-nightly.*`** (or **`1.24.0+`**) build matching your IDE platform (`-261`, `-253`, etc.) and OS/architecture from the [JetBrains Marketplace Nightly channel](https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions/nightly) (these builds bundle language server `1.582.0` or newer).
+   > **Important:** Do **not** install **`1.23.x-rc.*`** builds (such as `1.23.0-rc.*`, `1.23.1-rc.*`, etc.), even though they appear on the Nightly channel — RC builds on the `1.23.x` line do **not** include these enterprise proxy authentication changes.
 2. Install the downloaded ZIP from disk following [Install nightly version of Copilot plugin](https://github.com/microsoft/copilot-intellij-feedback/wiki/Install-nightly-version-copilot-plugin).
 
 ---
